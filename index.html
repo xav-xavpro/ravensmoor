@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Murder at Ravensmoor Estate</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--bg:#120f0a;--panel:#1d1811;--gold:#c9a84c;--gold2:#e8cf86;--cream:#efe5c8;--tan:#9a8060;--red:#8b1a1a;--line:rgba(201,168,76,.35);
 --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
@@ -235,6 +234,8 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
 <script>
 (function(){
 const W=816,H=1456, FREE=3, MIN_HIT=56;
+// Dans l'app mobile, window.RV_APP est injecté avant le chargement (allUnlocked : version TestFlight sans achat)
+const APP=window.RV_APP||null;
 // Musique : 6 morceaux en rotation sur les 14 lieux
 const TRACK = i => (i % 6) + 1;
 const PINS = {manoir:[.59,.13], remise:[.27,.11], rosiers:[.72,.27], potager:[.47,.46], kiosque:[.74,.55], hangar:[.13,.85], ponton:[.31,.89]};
@@ -266,19 +267,24 @@ function ac(){
 }
 function getTrack(n){
   if(music[n])return music[n];
-  const a=new Audio('assets/music/m'+n+'.mp3');a.loop=true;a.preload='auto';a.crossOrigin='anonymous';
+  const a=new Audio('assets/music/m'+n+'.mp3');a.loop=true;a.preload='auto';
   let g=null;
+  // dans l'app (fichiers locaux), pas de routage WebAudio : la musique passe directement par l'élément audio
+  if(APP){a.muted=S.muted;a.volume=0;music[n]={a,g};return music[n]}
+  a.crossOrigin='anonymous';
   try{const src=AC.createMediaElementSource(a);g=AC.createGain();g.gain.value=0;src.connect(g);g.connect(master)}catch(e){}
   music[n]={a,g};return music[n];
 }
+function fadeEl(a,to,ms){const from=a.volume,t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/ms);try{a.volume=from+(to-from)*k}catch(e){}if(k<1)requestAnimationFrame(f)})()}
 function playMusic(n,vol=.55){
   if(!ac())return; if(curTrack===n)return;
   const t=AC.currentTime, prev=curTrack;
-  if(prev){const o=music[prev];if(o.g){o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+1.5)}else o.a.pause();
+  if(prev){const o=music[prev];if(o.g){o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+1.5)}else fadeEl(o.a,0,1500);
     setTimeout(()=>{if(curTrack!==prev)o.a.pause()},1700)}
   const m=getTrack(n);curTrack=n;
   m.a.play().catch(()=>{});
   if(m.g){m.g.gain.cancelScheduledValues(t);m.g.gain.setValueAtTime(m.g.gain.value,t);m.g.gain.linearRampToValueAtTime(vol,t+2)}
+  else fadeEl(m.a,vol,2000);
 }
 function tone(f,start,dur,type='sine',vol=.25,glide){
   const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,start);if(glide)o.frequency.exponentialRampToValueAtTime(glide,start+dur);
@@ -297,7 +303,7 @@ const SFX={
   fanfare(){if(!ac())return;const t=AC.currentTime;[[523.3,0],[659.3,.15],[784,.3],[1046.5,.45]].forEach(([f,d])=>{tone(f,t+d,.5,'triangle',.18);tone(f*2,t+d,.4,'sine',.05)});[523.3,659.3,784,1046.5].forEach(f=>tone(f,t+.7,1.8,'triangle',.12));noise(t+.7,.6,7000,.05)},
   fail(){if(!ac())return;const t=AC.currentTime;tone(220,t,.6,'sawtooth',.08,110);tone(207.6,t+.2,.8,'sawtooth',.06,104)}
 };
-function toggleMute(){S.muted=!S.muted;save();if(master)master.gain.value=S.muted?0:1;['muteM','muteG'].forEach(i=>$(i).textContent=S.muted?'🔇':'🔊')}
+function toggleMute(){S.muted=!S.muted;save();if(master)master.gain.value=S.muted?0:1;for(const k in music)music[k].a.muted=S.muted;['muteM','muteG'].forEach(i=>$(i).textContent=S.muted?'🔇':'🔊')}
 
 /* ---------- Navigation ---------- */
 function show(id){['toast','gtoast'].forEach(i=>{const e=$(i);if(e)e.style.display='none'});document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='map'){renderMap();playMusic(3,.35)}}
@@ -310,7 +316,7 @@ function status(i){ // 'done' | 'open' | 'locked' | 'paywall'
   const r=ROOMS[i]; if(isDone(r.id))return 'done';
   const prevOk = i===0 || isDone(ROOMS[i-1].id);
   if(!prevOk)return 'locked';
-  if(i>=FREE && !S.paid)return 'paywall';
+  if(i>=FREE && !S.paid && !(APP&&APP.allUnlocked))return 'paywall';
   return 'open';
 }
 
@@ -338,7 +344,7 @@ async function pushScore(){const p=ensurePlayer();if(!p.pseudo)return null;const
   await rpc('submit_score',{p_id:p.id,p_secret:p.secret,p_pseudo:p.pseudo,p_stars:t.st,p_mistakes:t.mi,p_rooms:t.ro,p_lang:LG});
   return rpc('get_leaderboard',{p_id:p.id})}
 let lastBoard=null;
-const onPages=/github\.io$/.test(location.hostname);
+const onPages=/github\.io$/.test(location.hostname)||!!APP;
 function rankOffMsg(){return onPages?T('rankOff'):T('rankHost')}
 function ord(n){return LG==='fr'?(n===1?'1er':n+'e'):n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4]||'th')}
 async function showRank(){const el=$('clueRank');el.textContent=T('rankLoading');

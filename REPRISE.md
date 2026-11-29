@@ -18,11 +18,13 @@
   - `texts.js` : les textes FR/EN (interface, intro, indices, dialogues, épilogue, noms des objets) ;
   - `objects.js` : les zones cliquables, en coordonnées Canva ;
   - `patches.js` : les zones à effacer quand un objet est trouvé ;
-  - `assets/` : `rooms/`, `chars/`, `music/` (m1 à m6), `patches/` (270 images WEBP qui effacent les objets) et `thumbs/` (270 vignettes des objets, détourées depuis les PNG Canva).
-- **`app/`** : le squelette de l'app Expo, créé le 29/11/2026.
-  - Expo SDK 58, avec react-native-webview, expo-iap, expo-file-system et expo-asset déjà installés.
-  - Identifiant iOS et Android : `fr.xavpro.ravensmoor`. Locales fr/en.
-  - Le jeu n'est **pas encore intégré**.
+  - `assets/` : `rooms/`, `chars/`, `music/` (m1 à m6), `patches/` (270 images WEBP qui effacent les objets), `thumbs/` (270 vignettes des objets, détourées depuis les PNG Canva) et `fonts/` (polices embarquées, plus de Google Fonts : le jeu marche hors ligne).
+  - Si `window.RV_APP` existe (injecté par l'app), `RV_APP.allUnlocked` supprime le paywall et la musique passe par l'élément audio (pas de WebAudio sur des fichiers locaux).
+- **`app/`** : l'app Expo (SDK 58), identifiant `fr.xavpro.ravensmoor`, locales fr/en.
+  - **Le jeu est intégré** (29/11/2026) : `plugins/withWebGame.js` copie le jeu web de la racine dans l'app à chaque build (iOS : `web.bundle` dans les ressources ; Android : `assets/web`). `App.tsx` l'affiche en plein écran dans une WebView, hors ligne.
+  - `ALL_UNLOCKED = true` dans `App.tsx` : version TestFlight sans achat, tous les lieux ouverts.
+  - Icône (`assets/icon.png`) et écran de démarrage (`assets/splash.png`) faits à partir de `manoir.jpg`.
+  - `eas.json` : profil `production` (numéro de build incrémenté par EAS).
 - **`tools/`** : les scripts de fabrication (vignettes, correspondance avec les éléments Canva, patches) et les PNG d'origine des objets (`src_canva/`).
 - **Le classement en ligne** : Supabase, projet uxnczqgbxnarjhlqrxuu, table `scores` et fonctions `submit_score` et `get_leaderboard`. Il ne fonctionne que sur github.io, pas dans l'artifact Claude.
 
@@ -35,9 +37,9 @@
 - **Google Play** : compte pas encore créé. Il faudra un test fermé avec 12 testeurs pendant 14 jours avant de pouvoir publier.
 
 ## Prochaines étapes techniques (Claude)
-1. Intégrer le jeu web dans l'app Expo (WebView, fichiers embarqués pour un fonctionnement sans connexion).
-2. **Première version TestFlight sans achat**, avec tous les lieux débloqués, pour que les testeurs jouent l'enquête complète.
-3. Icône et écran de démarrage, à partir de l'image du manoir.
+1. ~~Intégrer le jeu web dans l'app Expo~~ : fait.
+2. **Première version TestFlight sans achat** : code prêt ; reste à créer le projet EAS (`eas init`) et lancer le build (voir ci-dessous).
+3. ~~Icône et écran de démarrage~~ : première version faite, à affiner si besoin.
 4. Version suivante : le vrai achat intégré à 3,99 € (expo-iap) avec « Restaurer mes achats ». Xavier créera alors le produit dans App Store Connect.
 5. Fiches des stores FR/EN, politique de confidentialité, captures d'écran.
 
@@ -49,3 +51,12 @@
 5. Déclarer le statut de commerçant (DSA) dans App Store Connect, avec la domiciliation, le second numéro et l'e-mail dédié. Ne pas modifier l'adresse de l'entité juridique.
 6. S'inscrire au Small Business Program (commission de 15 %) dès que le contrat payant est actif.
 7. Créer le compte Google Play et recruter 15 à 20 testeurs.
+
+## Lancer un build TestFlight (depuis le dossier `app/`)
+```
+npm install
+npx eas-cli@latest login            # compte xav-xav
+npx eas-cli@latest init             # une seule fois : crée @xav-xav/ravensmoor et ajoute projectId dans app.json
+npx eas-cli@latest build -p ios --profile production --auto-submit
+```
+Pour que Claude puisse ensuite lancer les builds lui-même : relier le dépôt GitHub au projet sur expo.dev (Project settings > GitHub).
