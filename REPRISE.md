@@ -38,7 +38,7 @@
 
 ## Prochaines étapes techniques (Claude)
 1. ~~Intégrer le jeu web dans l'app Expo~~ : fait.
-2. **Première version TestFlight sans achat** : code prêt ; reste à créer le projet EAS (`eas init`) et lancer le build (voir ci-dessous).
+2. ~~Première version TestFlight sans achat~~ : build 1.0.0 (1) envoyé à App Store Connect le 30/11/2026. Projet EAS @xav-xav/ravensmoor (id fca8337b-65b1-4c28-8085-c08abcc77012), app App Store Connect 6840793067, clé API d'envoi gérée par Expo (78R78C23CL, rôle App Manager).
 3. ~~Icône et écran de démarrage~~ : première version faite, à affiner si besoin.
 4. Version suivante : le vrai achat intégré à 3,99 € (expo-iap) avec « Restaurer mes achats ». Xavier créera alors le produit dans App Store Connect.
 5. Fiches des stores FR/EN, politique de confidentialité, captures d'écran.
@@ -53,10 +53,10 @@
 7. Créer le compte Google Play et recruter 15 à 20 testeurs.
 
 ## Lancer un build TestFlight (depuis le dossier `app/`)
+Sur le PC Windows de Xavier (PowerShell, dossier Documents\ravensmoor\app), les commandes s'écrivent `npm.cmd` et `eas.cmd`.
 ```
 npm install
 npx eas-cli@latest login            # compte xav-xav
-npx eas-cli@latest init             # une seule fois : crée @xav-xav/ravensmoor et ajoute projectId dans app.json
 npx eas-cli@latest build -p ios --profile production --auto-submit
 ```
 Pour que Claude puisse ensuite lancer les builds lui-même : relier le dépôt GitHub au projet sur expo.dev (Project settings > GitHub).

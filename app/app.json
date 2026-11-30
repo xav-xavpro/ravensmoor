@@ -9,7 +9,6 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "fr.xavpro.ravensmoor",
-      "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
         "ITSAppUsesNonExemptEncryption": false,
@@ -22,8 +21,7 @@
         "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "fr.xavpro.ravensmoor",
-      "versionCode": 1
+      "package": "fr.xavpro.ravensmoor"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -50,6 +48,12 @@
     "locales": {
       "fr": "./locales/fr.json",
       "en": "./locales/en.json"
+    },
+    "owner": "xav-xav",
+    "extra": {
+      "eas": {
+        "projectId": "fca8337b-65b1-4c28-8085-c08abcc77012"
+      }
     }
   }
 }
