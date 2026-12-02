@@ -92,7 +92,12 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
 #listMode{flex:0 0 auto;align-self:flex-start;font-size:.8rem;padding:.2rem .45rem;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--tan)}
 .chip.flash{animation:chipf .7s ease}
 @keyframes chipf{30%{background:var(--gold);color:#1a1208}}
-#toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:rgba(10,8,5,.9);border:1px solid var(--line);padding:.5rem 1rem;border-radius:8px;font-size:1rem;display:none;z-index:20;white-space:nowrap}
+#toast{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:rgba(10,8,5,.9);border:1px solid var(--line);padding:.5rem 1rem;border-radius:8px;font-size:1rem;display:none;z-index:20;width:max-content;max-width:88%;text-align:center}
+/* Étiquette du nom d'objet (clic sur une vignette) */
+.tobj{font-family:'Cormorant Garamond',serif!important;font-style:italic;font-weight:700;font-size:1.6rem!important;line-height:1.15;color:var(--gold2);letter-spacing:.02em;text-shadow:0 1px 0 #000,0 0 14px rgba(232,207,134,.35);background:radial-gradient(ellipse at 50% 0%,rgba(70,52,24,.97),rgba(20,15,9,.97) 75%)!important;border:1px solid var(--gold)!important;border-radius:4px!important;padding:.55rem 1.9rem!important;box-shadow:inset 0 0 0 3px rgba(0,0,0,.55),inset 0 0 0 4px rgba(201,168,76,.35),0 8px 28px rgba(0,0,0,.75),0 0 22px rgba(201,168,76,.22);animation:tobj .32s cubic-bezier(.2,1.3,.5,1)}
+.tobj::before,.tobj::after{content:'✦';font-style:normal;font-size:.7rem;color:var(--gold);position:absolute;top:50%;transform:translateY(-50%);opacity:.85}
+.tobj::before{left:.65rem}.tobj::after{right:.65rem}
+@keyframes tobj{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
 
 /* Overlays */
 .ov{position:absolute;inset:0;z-index:40;display:none;background:rgba(5,4,2,.82);backdrop-filter:blur(2px);padding:calc(var(--st) + 1rem) 1.2rem calc(var(--sb) + 1rem);flex-direction:column;justify-content:center;align-items:center;text-align:center}
@@ -434,7 +439,7 @@ function renderObjs(){
   m.onclick=()=>{S.list=img?'txt':'img';save();renderObjs()};
   OBJECTS[R.id].forEach((b,k)=>{const c=document.createElement('span');c.id='chip'+k;
     if(img){c.className='tile'+(fd.includes(k)?' gone':'');c.innerHTML=`<img src="assets/thumbs/${R.id}_${k}.webp" alt="">`;c.setAttribute('aria-label',b.n);
-      c.onclick=()=>{if(!fd.includes(k))toast(b.n)}}
+      c.onclick=()=>{if(!fd.includes(k))toast(b.n,false,true)}}
     else{c.className='chip'+(fd.includes(k)?' found':'');c.textContent=b.n}
     o.appendChild(c)});
   o.prepend(m);
@@ -509,11 +514,11 @@ function roomDone(){
 function starSnd(k){if(!ac())return;const t=AC.currentTime;tone([784,987.8,1318.5][k],t,.35,'triangle',.16)}
 function clueNext(){closeOv('clue');if(replay){show('map');return}talk(R.id,()=>{show('map');if(S.done.length===14)setTimeout(()=>toast(T('allClues')),500)})}
 function backToMap(){show('map')}
-function toast(t,red){
+function toast(t,red,obj){
   let el;
   if($('game').classList.contains('on'))el=$('toast');
   else{el=$('gtoast');if(!el){el=document.createElement('div');el.id='gtoast';el.style.cssText='position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(10,8,5,.92);border:1px solid var(--line);padding:.5rem 1rem;border-radius:8px;z-index:60;max-width:90%;text-align:center';$('app').appendChild(el)}}
-  el.textContent=t;el.style.display='block';el.style.borderColor=red?'#8b1a1a':'';
+  el.textContent=t;el.classList.toggle('tobj',!!obj);el.style.animation='none';void el.offsetWidth;el.style.animation='';el.style.display='block';el.style.borderColor=red?'#8b1a1a':'';
   clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600);
 }
 
