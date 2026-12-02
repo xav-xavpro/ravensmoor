@@ -39,9 +39,10 @@
 ## Prochaines étapes techniques (Claude)
 1. ~~Intégrer le jeu web dans l'app Expo~~ : fait.
 2. ~~Première version TestFlight sans achat~~ : build 1.0.0 (1) envoyé à App Store Connect le 30/11/2026. Projet EAS @xav-xav/ravensmoor (id fca8337b-65b1-4c28-8085-c08abcc77012), app App Store Connect 6840793067, clé API d'envoi gérée par Expo (78R78C23CL, rôle App Manager).
-3. ~~Icône et écran de démarrage~~ : première version faite, à affiner si besoin.
+3. ~~Icône et écran de démarrage~~ : icône refaite le 02/12/2026 (portail + « RAVENSMOOR Mystery », script tools/make_icon.py ; icône adaptative Android séparée fond/titre).
 4. Version suivante : le vrai achat intégré à 3,99 € (expo-iap) avec « Restaurer mes achats ». Xavier créera alors le produit dans App Store Connect.
-5. Fiches des stores FR/EN, politique de confidentialité, captures d'écran.
+5. ~~Fiches des stores FR/EN, politique de confidentialité, captures d'écran~~ : `privacy.html` (en ligne après fusion dans main), visuels dans `store/` (tools/make_store_frames.py), textes dans le doc Claude « Ravensmoor – Fiches des stores (FR/EN) ».
+6. Le classement Supabase passe en pause après une semaine sans activité (offre gratuite) : à relancer depuis supabase.com, et prévoir une solution avant la sortie.
 
 ## Démarches de Xavier (en parallèle)
 1. Envoyer à Swen la demande d'accord pour l'activité annexe (articles 9 et 13 de son contrat).
