@@ -1,0 +1,51 @@
+# Garde le classement en ligne (Supabase, offre gratuite) toujours actif.
+# Supabase met en pause un projet gratuit sans activité pendant 7 jours :
+# ce robot interroge le classement tous les 2 jours, ce qui compte comme activité.
+# Coût : 0 € (GitHub Actions est gratuit pour un dépôt public).
+name: Classement – maintien en activité
+
+on:
+  schedule:
+    - cron: "17 6 */2 * *"   # tous les 2 jours à 6 h 17 UTC
+  workflow_dispatch:          # lancement manuel possible depuis l'onglet Actions
+
+permissions:
+  actions: write   # pour réactiver ce robot (voir la dernière étape)
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      # Adresse et clé publiques du classement, déjà présentes dans index.html
+      SB_URL: https://uxnczqgbxnarjhlqrxuu.supabase.co
+      SB_KEY: sb_publishable_4B-fG0D7SXOC3DfvEIxeWQ_qe6FnSpi
+    steps:
+      - name: Interroger le classement
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o board.json -w "%{http_code}" -X POST "$SB_URL/rest/v1/rpc/get_leaderboard" \
+              -H "apikey: $SB_KEY" -H "Content-Type: application/json" \
+              -d '{"p_id":"00000000-0000-4000-8000-000000000000"}')
+            echo "Réponse HTTP : $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 30
+          done
+          echo "::error::Le classement ne répond pas : le projet Supabase est peut-être en pause. Le relancer sur supabase.com (Restore project)."
+          exit 1
+
+      - name: Garder une copie du classement (90 jours)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: classement-${{ github.run_id }}
+          path: board.json
+          retention-days: 90
+
+      # GitHub désactive les tâches planifiées d'un dépôt public après 60 jours
+      # sans activité sur le dépôt : on réactive ce robot à chaque passage.
+      - name: Rester actif sur GitHub
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable" || true
