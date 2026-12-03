@@ -7,36 +7,54 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
       "bundleIdentifier": "fr.xavpro.ravensmoor",
-      "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIStatusBarHidden": false
       }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundColor": "#120f0a",
         "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "fr.xavpro.ravensmoor",
-      "versionCode": 1
+      "package": "fr.xavpro.ravensmoor"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-iap",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#120f0a",
+          "image": "./assets/icon.png",
+          "imageWidth": 200,
+          "ios": {
+            "image": "./assets/splash.png",
+            "imageWidth": 300,
+            "resizeMode": "contain"
+          }
+        }
+      ],
+      "./plugins/withWebGame"
     ],
-    "backgroundColor": "#1d170e",
+    "backgroundColor": "#120f0a",
     "locales": {
       "fr": "./locales/fr.json",
       "en": "./locales/en.json"
+    },
+    "owner": "xav-xav",
+    "extra": {
+      "eas": {
+        "projectId": "fca8337b-65b1-4c28-8085-c08abcc77012"
+      }
     }
   }
 }
