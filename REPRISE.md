@@ -61,3 +61,9 @@ npx eas-cli@latest login            # compte xav-xav
 npx eas-cli@latest build -p ios --profile production --auto-submit
 ```
 Pour que Claude puisse ensuite lancer les builds lui-même : relier le dépôt GitHub au projet sur expo.dev (Project settings > GitHub).
+
+## Extension en cours (03/12/2026) : 30 lieux et intrigue plus complexe
+- Retours des testeurs : enquête finie en 30 min, coupable deviné après 2-3 lieux.
+- Proposition (à valider par Xavier) : doc Claude « Ravensmoor – Nouvelle enquête et 16 nouveaux lieux (proposition) » ; Harlow reste coupable mais n'est accusé qu'à partir du lieu 22 ; poison injecté à 20 h 45 à travers le bouchon (fausse heure du crime) ; fil de l'encre violette ; 24 indices sur 30 lieux.
+- Objets des 16 nouveaux lieux (30 chacun, FR/EN) : `design/Ravensmoor_nouveaux_lieux_objets.xlsx` (coordonnées à remplir par Xavier), source `tools/new_places_objects.py`.
+- Ensuite : prompts Midjourney (images 816 × 1456 avec profondeur), réécriture des textes FR/EN, carte du domaine à mettre à jour.
