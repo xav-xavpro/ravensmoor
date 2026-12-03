@@ -42,7 +42,7 @@
 3. ~~Icône et écran de démarrage~~ : icône refaite le 02/12/2026 (portail + « RAVENSMOOR Mystery », script tools/make_icon.py ; icône adaptative Android séparée fond/titre).
 4. Version suivante : le vrai achat intégré à 3,99 € (expo-iap) avec « Restaurer mes achats ». Xavier créera alors le produit dans App Store Connect.
 5. ~~Fiches des stores FR/EN, politique de confidentialité, captures d'écran~~ : `privacy.html` (en ligne après fusion dans main), visuels dans `store/` (tools/make_store_frames.py), textes dans le doc Claude « Ravensmoor – Fiches des stores (FR/EN) ».
-6. Le classement Supabase passe en pause après une semaine sans activité (offre gratuite) : à relancer depuis supabase.com, et prévoir une solution avant la sortie.
+6. ~~Classement en pause~~ : le robot GitHub `.github/workflows/keepalive.yml` (gratuit) interroge le classement tous les 2 jours pour éviter la pause de l'offre gratuite Supabase, et garde une copie du classement 90 jours. Actif une fois la branche fusionnée dans main. S'il échoue, GitHub envoie un e-mail : relancer le projet sur supabase.com.
 
 ## Démarches de Xavier (en parallèle)
 1. Envoyer à Swen la demande d'accord pour l'activité annexe (articles 9 et 13 de son contrat).
