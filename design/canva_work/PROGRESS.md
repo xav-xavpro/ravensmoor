@@ -1,0 +1,45 @@
+# Placement objets Canva (Ravensmoor)
+Méthode: planche 4x4 (generate-image) -> remove-background -> insert_fill à taille S puis resize_element+crop_media (place.py stage 1/2, boxes.py pour bbox depuis l'aperçu 200px).
+- 03 Salle à manger DAHdJk5bWJA (page PBPm9FXpqZzn8wRW): 10 + 9 objets. Reste: cloche à fromage, chat endormi, boîte à cigares (réutiliser fumoir sheet MAHdKPtVcVw box1). G = déjà dans le décor.
+- 05 Fumoir DAHdKHPSxSo: 16 objets (sheet MAHdKPtVcVw). Reste: chapeau melon, sonnette de service (cordon). Autres déjà dans décor.
+Sheets: salleA MAHdKPI6Wj4 (3x3), fumoir MAHdKPtVcVw (4x4)
+Décor media: fumoir MAHdKN_0rsE. Raw: github xav-xavpro/ravensmoor/d9701d8.../design/rooms_new/<id>_bg.png
+AI ops utilisés: 2 gen + 2 bg = 4 (+20 avant pour test)
+- 06 Boudoir DAHdKI7KzxQ: 16 objets (sheet MAHdKB6HbhI, décor MAHdKHpwAm4). Reste: carnet de bal, coffret à bijoux, broche camée, miroir à main, pékinois porcelaine (capeline/lettres/lampe/paravent/robe déjà dans décor).
+  Ids objets boudoir (à supprimer quand on copie ce design pour la pièce suivante): LBg0SQmlvBJdKS9k LBRPBgrN172bQCtN LBnkMf0zTBcMdhrg LByMzsWqqnpcYc0K LB968wq8HZmhjpYK LBS3264gBpTQqkvQ LBkNJcjmwHym8Vlr LBWsclbGFz9GC3K2 LBKlFZFwxTjlLJMP LBYpwQdRR7YnmT72 LB56V2gHFRL6th6P LBQ0Bbkx6PtcpCrP LB5B37v0jD0QZqbg LBwmnsKl8gztZjJF LBv3M8ZDzFVS68dh LBvY5Gs5xv6fM8XF
+Chaque pièce: copy-design du précédent -> read open_transaction -> 1 edit (titre, update_fill fond, delete anciens, insert) -> 1 edit (stage 2 via ids.sh) -> commit.
+AI ops cumulés depuis la demande: 6 (3 gen + 3 bg)
+office ids: LBN58KcGzZvR96v1 LBdpQ2FMqZn66mKW LB8BzgKKvWnnRJwL LBHT4p2RxVG2CRrP LBqdvgggdV6xvBc9 LBXnM6NxwrlCC7pV LB3xlNdDnB0R6Xy9 LBlRQWRWYPHMhDr4 LBklxh2b9D062SPq LBSjwSYXCffVmYXM LBRj58KRMXTQBhFK LBDl2styNs3QcPbk LBBtYRQHgCVcbHrs LBw1S97TMJks5x1N LB2sM1sJCtdnDjkx LB7g3c33csRQVf9d
+- 08 Office DAHdKGJDnu0: 16 objets (sheet MAHdKCBt_4o, décor MAHdKLhW1m0). Ids ci-dessus ("office ids"). Reste: tire-bottes, boîte de chandelles, souris, boîte à couteaux.
+AI ops cumulés: 8 (4 gen + 4 bg). Prochaine: 11 Orangerie (copier DAHdKGJDnu0, supprimer office ids).
+Mix sheet à faire plus tard: cloche à fromage, chat endormi, chapeau melon, cordon sonnette, carnet de bal, coffret à bijoux, broche camée, miroir à main, pékinois porcelaine, tire-bottes, boîte de chandelles, souris, boîte à couteaux (+ réutiliser boîte à cigares fumoir pour salle).
+orangerie design DAHdKJckiEA edit https://www.canva.com/d/ooAh6Ix2MRTrsmc décor MAHdKAxkIM0
+orangerie ids: LBT1D98lRkK0fQkC LBtgmK6dHGp7Vy9C LBK2k5HqWPqMK7D1 LBc6GMgxTlsQGqCx LB9f5TwhYjTWXp95 LBxnWBLDlFLjx5QY LBf4QXclldMWHS84 LBHRFcptHWrffZ0c LBkgv8P5bKqF2z0d LB9nVjqTkDZg9J0b LB7Z0T3ZkybQZ9pX LBPT22g46gk9btch LBmpdL9HJv3w2fnj LBzCXYNmFDn1YqJy LBwldv5YdN68N6zp LBW5H3ncqK5J67FW
+- 11 Orangerie DAHdKJckiEA (https://www.canva.com/d/ooAh6Ix2MRTrsmc): 16 objets OK (sheet MAHdKGHKSFU). Reste: escargot, ruche paille, bobine raphia.
+AI ops cumulés: 10. Prochaine: 13 Écuries (copier DAHdKJckiEA, supprimer "orangerie ids").
+ecuries design DAHdKKxshcc edit https://www.canva.com/d/pwcejANFkQ9JHy- décor MAHdKAaeYE4
+ecuries ids: LBczQcj28QWZvDrp LBTdDZtKLY1XXd81 LBTZ7zwnm66lbdq6 LBQxrdZq6d59Tnf9 LBF1087Qgw9ctTmD LBK5V851NThVP2pH LB4jWTHwBqdr4dpX LBtFCzz5v35LkBNc LB2GGcKbkvmvpnlm LB3w7c1nFlrF4DnN LBL5nMg5mjZJlMd9 LBG9PfKzzN2NVRlR LBsK74z4wKRH7RFn LBqVMQ4vJzCG9BJW LBnyLy0H8sLkW80b LBGw52DvNwMnPjQ6
+- 13 Écuries DAHdKKxshcc (https://www.canva.com/d/pwcejANFkQ9JHy-): 16 objets OK (sheet MAHdKE9kmgI). Reste: bottes d'équitation, almanach, tabouret à traire, lanterne tempête éteinte.
+AI ops cumulés: 12. Prochaine: 14 Garage (copier DAHdKKxshcc, supprimer "ecuries ids").
+garage design DAHdKNsV2a8 edit https://www.canva.com/d/AB7g3-P9h8oQmMa décor MAHdKNY104U
+garage ids: LB3xGcvdF7KfRvwB LBkknV2zMvHDHxXR LB0BfVnxHqlqY8Zh LBQxLQsh6nv9DD0x LBGBY68jxrsFn3rp LBqlYs53CpQF1xDS LBbPqs74qxF8DFbV LBHJYHFwBhvJ64y3 LBqD30X94JtL7HSW LBTdHxP7kZy7Zzhq LBPZtQzYZ4BZW4Jb LBfv80qtNmDj9Kjm LBtfCmwhVLfdY3bn LB05KrRq7FdT5p7Y LBbQ0DzhLwGhwY3v LBfD7shvWFM9z8Ms LBn1zgbxlcCls7YS
+- 14 Garage DAHdKNsV2a8 (https://www.canva.com/d/AB7g3-P9h8oQmMa): 17 objets OK (sheet MAHdKXyWrQw + entonnoir office). Reste: chaîne, boîte à outils, panier pique-nique, chambre à air.
+AI ops cumulés: 14. Prochaine: 15 Vieux pont (copier DAHdKNsV2a8, supprimer "garage ids").
+pont design DAHdKTmt_SE edit https://www.canva.com/d/4Scy9ViHmZoXAxw décor MAHdKSouAYM
+pont ids: LBcfXb6ZfPNGPcwr LBNFVP1q739Rv8Nj LB7rvdqQd0SBLbms LBDRTP8377F02gTJ LB8VrT894TjB1X4b LBkh8ZHMfcd5QcP6 LBTBnBFrVJ7n1b4f LBq4lXvcmWj2tHHz LBTnbF72Sbn4ZdLd LBPdD6ZsxgfWJQlP LBjx2L95ywWc5S9s LBRY1bxskTC2T6Xq LBT2cr39qHSc91Cq LBwQnMtsSDmxbRzq LBP6j0lWGK7RWDfH LBHqjkydF6JTT8f8
+- 15 Vieux pont DAHdKTmt_SE (https://www.canva.com/d/4Scy9ViHmZoXAxw): 16 objets OK (sheet MAHdKXz0-E0). Reste: panneau route inondée (décor a un panneau).
+AI ops cumulés: 16. Prochaine: 16 Chapelle (copier DAHdKTmt_SE, supprimer "pont ids").
+chapelle design DAHdKRdsErg edit https://www.canva.com/d/PSEQPEyGUTYYZ5R décor MAHdKb7fdwc
+chapelle ids: LBZ8FWyfNwF6ypLz LBTf8cht2zdP6TcC LBVdpq6KdZxYYGHb LBVykpDYrrdffcYh LBTNBqwDTPWxRPcj LBkj6GcMM8mv67Z5 LB3m2QWcxdpYjnF9 LB6t26gs0dHD9KBj LBXq7zw2SVyhkLGH LBhB9GfMDSrtDX6Z LB2SXPdYj5GD77Np LBq4bJMXCSL5VTY2 LBDjQhPljfyhCJ1Z LBzhh5yfcbTkbflM LBpxnHpmsKfCR9dx LB5kmTZ0PmcRX83D LBZ0TngMt0zdsVYF LBM4tK6rfS9f1prd
+- 16 Chapelle DAHdKRdsErg (https://www.canva.com/d/PSEQPEyGUTYYZ5R): 18 objets OK (sheet MAHdKeIPllM + arrosoir orangerie + allumettes fumoir).
+AI ops cumulés: 18. Prochaine: 18 Glacière (copier DAHdKRdsErg, supprimer "chapelle ids").
+glaciere ids: LBb1Y4VGSPMM1yfm LByz9H9C5W11l7lV LBP5MY27hnzNw1td LB6zprXq4L4vRkws LBKLbHVp0B0rq6Ft LBL5zs6hGF0Xjrhw LB0P5zGPFmHzmSlP LBVBC0pb79m7KgJh LBtrs6m0MM6xYVKl LBhzJwCNfsPMPhp9 LByk5cScHHz3NT0Y LB0W4nCMDYG4GH5z LBHyKYq2HDJRv4Df LB2WXnpGrNvCB8jy LBChthYgkTfb8sxf LBcFwM6t9GVhKGl4 LBz0p7Kd7FmxXgvP LBgnk1NJd8mZplP2
+- 18 Glacière DAHdKawbxBw (https://www.canva.com/d/NHqr-5jpbsgVv1e): 18 objets OK (sheet MAHdKcZrSwQ ; box15 = cloche à fromage pour la salle à manger [0.76,0.75,0.205,0.22]).
+AI ops cumulés: 20. Prochaine: 19 Pavillon de chasse (copier DAHdKawbxBw, supprimer "glaciere ids").
+pavillon ids: LBd2trfXNMYwlrjS LB62TZlsxmSf5vhl LBg4HvlbBMPk2zqp LBvcCTzr9KGs3G9c LBzcsjXKr8SMnSjW LBf2RxVqJy78jQDv LBq4NN1sjJ3d3WSw LBLdYdyRKyh5r78N LBzCRpkJ1hbYdr4B LBsGCkDp5wyBQcC9
+- 19 Pavillon DAHdKSxADyc (https://www.canva.com/d/fy_Gm7Gj7a0PGev): 10 objets (sheet MAHdKQ0CXS0 ; cases 10-15 = chat(salle), melon(fumoir), pékinois, coffret, camée, miroir (boudoir) à placer). AI ops: 22.
+domestiques ids: LB8Vsll7sN1MmV9B LBfDKhzLfNKmXcjw LBr8gc4K8x1Z15NP LBH8B5dW0L6c0kG0 LB6jYXLg4p13Cx9B LBrvwFzgqSlQTW3B LBbBj5hJ8kVDzpCX LBqRSPvH6cvTtkhG LBRxHRD8S9W39PPm LB334lHRXmJPQ71V LBvXx7w1BbtHCyGP LBKNGK8XpQhbJ5VT LBgVsyLTLGsC5R57 LBF3Gx4hdKV04YN6 LBt0pGLVdPvL7VRD LBX231LmhMGR6SmJ
+- 23 Domestiques DAHdKWMsT7M (https://www.canva.com/d/TYfmJry0a1x1019): 16 objets (sheet MAHdKTvGgHs; souris case15 réutilisable office). Reste: calendrier poste, image pieuse, parapluie, bouillotte. AI ops: 24.
+verger ids: LBCZXHD756Hx042b LBtryy3c2nn4jnP8 LBMm3qktLD2Gg8mh LBFQwFCSnLvzgLCC LBN6lCMXzdWvJLHk LB6VTF80JW5kcpQc LBT80NBTD2gkwXwl LBVcb1yNYgH8H0RF LBFRgvRcnJbK06w1 LBx6xjLTyscN1LM5 LBznLTtwPhrj0vpS LBSwd6yXNRvLmJk1 LBNKHttZtcvjYXN4 LBcZ3QsSQ8ThKFDc LBfxcKCqkqjGk9yB LB0LgH8snLlS02V1
+- 24 Verger DAHdKQCOkgI (https://www.canva.com/d/BVw2jQu5mWeri5i): 16 objets (sheet MAHdKfE9_98 ; cases 13 escargot, 14 carnet de bal, 15 raphia réservées orangerie/boudoir). AI ops: 26.
+NOUVELLE CONSIGNE (Xavier 08/12 18:27): 30 objets par décor ; créer des objets absents de l'image pour compléter.
