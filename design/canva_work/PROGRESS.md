@@ -53,3 +53,15 @@ abbaye ids: LBq6PCp71jGgRMKG LBmQLR1QvfP85F5T LB1zWvGV1YvG9qMT LBSbwPP59V7MfBHH 
 pigeonnier ids: LBSWtxThBcdpYRww LBV18gSSLbKWbzTb LBG0gWSttTL0BL6m LBQzXRPv5qQXchy8 LB1RZxmcg1MVL2d7 LBmJj4nMmFcQRFS2 LBKc3v2jxtSFFBZl LBgwSl9wFXzDfZQk LBdnC5bP0fFjm0xS LB115NzV8KyDt7D2 LBNSRjF8k0SQHGPc LBp8lmvfnPkZxSqv LBydgKZdDmC8xh9f LBsCvSs0qH9y4l3w LBBxJnvWPTFmRjjl LB8yTxx3pQt0qZ3Y LBN5synDcX3Z1lcT LB0PGcBmpcM45dDf LBms2C9YQbGVHj3G LB9CY5sXRjSf2xhK LBJzkht4K8vkMxdd LB5WbdFVQvXHpBB5 LBNpGZrdHnf6k0CF LBR37fhgHzRQTk48 LBpW3QYR1WG9jkZS LBC7LKm7yzn2vySf LBglp1KnnFh2BlPz LBfs8JjYKzwPs5Hd LBHGgWMMSQ6yfw7g LBsh48fks72PL2BT
 - 28 Pigeonnier DAHdLN2cMio (https://www.canva.com/d/dgSDc3hkfZCXQ1Z): 30 objets OK (planche MAHdLIlmQZA + réutilisations). AI ops: 36.
 ÉTAPE SUIVANTE: compléter à 30 les décors 03,05,06,08,11,13,14,15,16,18,19,23,24 (actuellement 10-19 objets) avec de nouvelles planches d'objets absents des images.
+== BACKFILL à 30 (demande Xavier 08/12 21:53) == plan dans backfill_plan.json (10 planches S1..S10), réutilisations: salle(chat pav10, cloche fromage glac15, boîte cigares fumoir1), fumoir(melon pav11), boudoir(pav12-15 + carnet de bal verger14 + lettre e1-4), office(souris dom15), orangerie(escargot verger13, raphia verger15), pavillon(chope e2-15, clé e1-10), verger(papillon e1-1, coccinelle e1-6, libellule e2-5, gland e2-6, grenouille e2-3).
+jobs S1 AaJXcSVVc20KTwEsqJRI0A S2 AaJXcSZiQMtw_DLghXMVdQ S3 AaJXcSd464oBkCriNX_9yw S4 AaJXcSh2KSapOGPVRDXrRg S5 AaJXcSlxpPUwmctjleD8xA
+jobs S6 AaJXcWO0t6yuMhrxgltuWA S7 AaJXcWSqlJPDX-a2pd_cPw S8 AaJXcWWyxLSfaHM24H76iw S9 AaJXcWbbjVVWzDiUOfYIqg S10 AaJXcWfcCVPPl4khxtIdIg
+detoured S1 MAHdLEsCCnc S2 MAHdLEbvTtw S3 MAHdLOq2yb0 S4 MAHdLKKk-es (boxes in S*_boxes.json)
+detoured S6 MAHdLNjxwOA S7 MAHdLK2ZCyc S8 MAHdLD0F0xo S9 MAHdLE59C8E S10 MAHdLHR1a04. AI ops: 55 (S5 en attente)
+detoured S5 MAHdLKXjSBs. AI ops total: 56
+bf salle ids: LBB85pbkpjDJPNmS LBmpS0hPsFRnXzqQ LBjWgQRjlHTSsWXv LBNxpFfpsjBqC682 LBk6Bdt12v7SHRW6 LBB3TfpBDJS5F4Gp LBwNstwyRXbGFV5b LBYs3JwFJnSpNWXk LBtdGR5yKlgLzlhk LBZBy4MxbBNlBWM2 LBkQDtgvH2k5RFHS
+- BF salle 30/30 OK
+bf boudoir ids: LBBfKslKlDT0Xm1y LBjVS0yy8BQnCz74 LBQpVR26vgvr0yh0 LBCm1wRYrHDjm9Jj LBTdcJt73plLlrMq LB826TywscvP24F9 LB8cxTPhr7FYPdSz LBGN83crcHf3K0G9 LBxK1SQWCB1Z2CLq LBvPzGbMlHk3mwmz LB8TSSlMV4b2nQqk LBK9HmnVyP5ccPTF LBGH5yS7nYQpjSCS LB1JHvky0PX0hWln
+- BF boudoir 30/30 OK
+bf fumoir ids: LBHghkS59jXDCyz1 LB0hcr72QsrR6T44 LBSSrb7fFk76YyjR LBYHhf3WPLnpqGqP LBLXlkRRSc7g2FMX LBMzHKGKt0vXk9d4 LBPzNzdXbVQ2t6r7 LBsLG51ZD1dsHHXq LBwVVFBMJP3cxy4N LB8pSGysQWrSj1bt LBLw1rgR6tkV070h LB07gsS8VxCjNkb4 LBqkdtrSBsrYp7t8 LBTFy1yVqDP3rfxy
+- BF fumoir 30/30 OK
