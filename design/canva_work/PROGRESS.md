@@ -91,3 +91,4 @@ bf verger ids: LB0JyHMn3F2Bps8h LBPRqPR9BrSdgYw4 LByMRx8N7cbQTb0S LBWK703DRJGcyS
 - SCALE boudoir OK
 - SCALE office OK
 - SCALE orangerie OK
+- SCALE ecuries OK
