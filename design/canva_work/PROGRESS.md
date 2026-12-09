@@ -101,3 +101,4 @@ bf verger ids: LB0JyHMn3F2Bps8h LBPRqPR9BrSdgYw4 LByMRx8N7cbQTb0S LBWK703DRJGcyS
 - SCALE verger OK (reste: labyrinthe abbaye pigeonnier fumoir)
 - SCALE labyrinthe OK
 - SCALE abbaye OK
+- SCALE pigeonnier OK
