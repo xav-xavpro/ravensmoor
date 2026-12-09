@@ -86,3 +86,6 @@ bf domestiques ids: LB1NDz7KphdPBG0D LBQn3D9pnxbWMw4C LB69CwwR8LhLj6R0 LBkQsyvrW
 bf verger ids: LB0JyHMn3F2Bps8h LBPRqPR9BrSdgYw4 LByMRx8N7cbQTb0S LBWK703DRJGcyS3g LBNwf0mfmw0DW0Cb LBP2WrhsHG3pbdnx LB7hLpv8WLkfNKw9 LBxR8YVNg4RLhHJh LBnjSsfgLgVT3zBS LBsXYQX0kd81S3cc LBMJyVfGXDbtpxjD LBtrhxfLw3lwgt8g LBCGgfb22Y0w8QpB LB0Pz2t17XS29VXj
 - BF verger 30/30 OK
 - TERMINÉ : 16/16 décors à 30 objets. Aucune IA Canva supplémentaire pour le complément (56 ops IA au total).
+
+== AGRANDISSEMENT échelle salle à manger (demande 09/12 21:26) == scale.py <room> -> /tmp/ops_<room>.json ; read (open_transaction, filter element_ids 1 id) -> edit keep_open -> commit
+- SCALE boudoir OK
