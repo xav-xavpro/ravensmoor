@@ -89,3 +89,4 @@ bf verger ids: LB0JyHMn3F2Bps8h LBPRqPR9BrSdgYw4 LByMRx8N7cbQTb0S LBWK703DRJGcyS
 
 == AGRANDISSEMENT échelle salle à manger (demande 09/12 21:26) == scale.py <room> -> /tmp/ops_<room>.json ; read (open_transaction, filter element_ids 1 id) -> edit keep_open -> commit
 - SCALE boudoir OK
+- SCALE office OK
