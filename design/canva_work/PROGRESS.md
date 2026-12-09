@@ -95,3 +95,4 @@ bf verger ids: LB0JyHMn3F2Bps8h LBPRqPR9BrSdgYw4 LByMRx8N7cbQTb0S LBWK703DRJGcyS
 - SCALE garage OK
 - SCALE pont OK (reste: chapelle glaciere pavillon domestiques verger labyrinthe abbaye pigeonnier fumoir[ids 1re passe à lire])
 - SCALE chapelle OK
+- SCALE glaciere OK
