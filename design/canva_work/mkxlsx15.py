@@ -43,6 +43,11 @@ for num,title,key,url in ROOMS:
         objs=[dict(name=n,L=L,T=T,W=W,H=H,rot=r,op=o,phase='Complément (30 objets)' if n in bf_salle else '1re passe') for n,L,T,W,H,r,o,m in json.load(open('salle_live.json'))]
     else:
         objs=from_spec(f'{key}.json','1re passe')+from_spec(f'bf_{key}.json','Complément (30 objets)')
+    sc=json.load(open(f'scaled_{key}.json'))
+    assert len(sc)==len(objs),(key,len(sc),len(objs))
+    for o,(n,W,H,L,T) in zip(objs,sc):
+        assert n==o['name'],(key,n,o['name'])
+        o.update(W=W,H=H,L=L,T=T)
     for o in objs:
         o['R']=o['L']+o['W']; o['B']=o['T']+o['H']
     for i,o in enumerate(objs):
@@ -78,7 +83,7 @@ W=[26,5,38,22,11,11,11,11,10,9,12,16,60,9]
 # Récap
 rc=wb.active; rc.title='Récap'
 rc.append(['Ravensmoor – objets placés dans les 15 autres nouveaux décors']); rc['A1'].font=Font(name='Arial',bold=True,size=14)
-rc.append([f'Page 816 × 1456 px. X/Y = coin haut-gauche de l\'objet, comme dans Canva (Position). Positions telles que je les ai posées (pas encore retouchées). Repère : dans ta salle à manger finale, le plus grand côté d\'un objet va de {REF_MIN:.0f} à {REF_MAX:.0f} px (médiane {REF_MED:.0f} px) ; les objets hors de cette plage sont signalés.'])
+rc.append([f'Page 816 × 1456 px. X/Y = coin haut-gauche de l\'objet, comme dans Canva (Position). Tailles et positions après agrandissement à l\'échelle de la salle à manger (09/12). Repère : dans ta salle à manger finale, le plus grand côté d\'un objet va de {REF_MIN:.0f} à {REF_MAX:.0f} px (médiane {REF_MED:.0f} px) ; les objets hors de cette plage sont signalés.'])
 rc['A2'].font=Font(name='Arial',italic=True,color='595959')
 rc.append([])
 rc.append(['Décor','Nombre d\'objets','Objets avec point d\'attention','Lien Canva'])
@@ -94,7 +99,7 @@ rc.append(['Total',f'=SUM(B5:B{t-1})',f'=SUM(C5:C{t-1})'])
 for c in rc[t]: c.font=Font(name='Arial',bold=True)
 for col,w in zip('ABCD',[30,16,28,10]): rc.column_dimensions[col].width=w
 sheet(wb.create_sheet('Tous les objets'),rows,W)
-wb.save('/home/claude/work/Ravensmoor_objets_15_decors.xlsx')
+wb.save('/home/claude/work/Ravensmoor_objets_15_decors_v2.xlsx')
 print(len(rows), sum(1 for r in rows if r[12]))
 import collections
 c=collections.Counter(r[0] for r in rows if r[12]); print(c)
