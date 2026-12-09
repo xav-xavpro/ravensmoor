@@ -38,6 +38,7 @@ def zone(cx,cy):
     h='gauche' if cx<PW/3 else ('centre' if cx<2*PW/3 else 'droite')
     return f'{v} {h}'
 rows=[]
+VALID={}
 for num,title,key,url in ROOMS:
     if key=='salle':
         objs=[dict(name=n,L=L,T=T,W=W,H=H,rot=r,op=o,phase='Complément (30 objets)' if n in bf_salle else '1re passe') for n,L,T,W,H,r,o,m in json.load(open('salle_live.json'))]
@@ -48,10 +49,21 @@ for num,title,key,url in ROOMS:
     for o,(n,W,H,L,T) in zip(objs,sc):
         assert n==o['name'],(key,n,o['name'])
         o.update(W=W,H=H,L=L,T=T)
+    import os
+    fin=f'{key}_final.json'
+    validated=os.path.exists(fin)
+    if validated:
+        F={x[0]:x for x in json.load(open(fin))}
+        assert set(F)==set(o['name'] for o in objs),key
+        for o in objs:
+            n,L,T,W,H,r,op=F[o['name']]; o.update(L=L,T=T,W=W,H=H,rot=r,op=op)
+    VALID[key]=validated
     for o in objs:
         o['R']=o['L']+o['W']; o['B']=o['T']+o['H']
     for i,o in enumerate(objs):
         al=[]
+        if validated:
+            rows.append([f'{num} {title}',i+1,o['name'],o['phase'],round(o['L']),round(o['T']),round(o['W']),round(o['H']),round(o['rot']),o['op'],round(max(o['W'],o['H'])),zone(o['L']+o['W']/2,o['T']+o['H']/2),'',url]); continue
         mx=max(o['W'],o['H'])
         if mx<REF_MIN: al.append(f"plus petit que tout objet de la salle à manger ({mx:.0f} px vs {REF_MIN:.0f} px mini)")
         elif mx>REF_MAX: al.append(f"plus grand que tout objet de la salle à manger ({mx:.0f} px vs {REF_MAX:.0f} px maxi)")
@@ -83,23 +95,24 @@ W=[26,5,38,22,11,11,11,11,10,9,12,16,60,9]
 # Récap
 rc=wb.active; rc.title='Récap'
 rc.append(['Ravensmoor – objets placés dans les 15 autres nouveaux décors']); rc['A1'].font=Font(name='Arial',bold=True,size=14)
-rc.append([f'Page 816 × 1456 px. X/Y = coin haut-gauche de l\'objet, comme dans Canva (Position). Tailles et positions après agrandissement à l\'échelle de la salle à manger (09/12). Repère : dans ta salle à manger finale, le plus grand côté d\'un objet va de {REF_MIN:.0f} à {REF_MAX:.0f} px (médiane {REF_MED:.0f} px) ; les objets hors de cette plage sont signalés.'])
+rc.append([f'Page 816 × 1456 px. X/Y = coin haut-gauche de l\'objet, comme dans Canva (Position). Décors validés : positions et tailles finales relevées dans Canva. Autres décors : tailles et positions après agrandissement à l\'échelle de la salle à manger (09/12). Repère : dans ta salle à manger finale, le plus grand côté d\'un objet va de {REF_MIN:.0f} à {REF_MAX:.0f} px (médiane {REF_MED:.0f} px) ; les objets hors de cette plage sont signalés.'])
 rc['A2'].font=Font(name='Arial',italic=True,color='595959')
 rc.append([])
-rc.append(['Décor','Nombre d\'objets','Objets avec point d\'attention','Lien Canva'])
+rc.append(['Décor','Nombre d\'objets','Objets avec point d\'attention','Lien Canva','Statut'])
 for c in rc[4]: c.fill=hdr_fill; c.font=hdr_font
 for num,title,key,url in ROOMS:
     name=f'{num} {title}'
     r=rc.max_row+1
     rc.append([name,f'=COUNTIF(\'Tous les objets\'!A:A,A{r})',f'=COUNTIFS(\'Tous les objets\'!A:A,A{r},\'Tous les objets\'!M:M,"?*")','Ouvrir'])
     rc.cell(r,4).hyperlink=url; rc.cell(r,4).font=Font(name='Arial',color='0563C1',underline='single')
+    rc.cell(r,5,'Validé par Xavier' if VALID[key] else 'À vérifier').font=Font(name='Arial',bold=VALID[key],color='2E7D32' if VALID[key] else '595959')
     for c in rc[r][:3]: c.font=base
 t=rc.max_row+1
 rc.append(['Total',f'=SUM(B5:B{t-1})',f'=SUM(C5:C{t-1})'])
 for c in rc[t]: c.font=Font(name='Arial',bold=True)
-for col,w in zip('ABCD',[30,16,28,10]): rc.column_dimensions[col].width=w
+for col,w in zip('ABCDE',[30,16,28,10,20]): rc.column_dimensions[col].width=w
 sheet(wb.create_sheet('Tous les objets'),rows,W)
-wb.save('/home/claude/work/Ravensmoor_objets_15_decors_v2.xlsx')
+wb.save('/home/claude/work/Ravensmoor_objets_15_decors_v3.xlsx')
 print(len(rows), sum(1 for r in rows if r[12]))
 import collections
 c=collections.Counter(r[0] for r in rows if r[12]); print(c)
