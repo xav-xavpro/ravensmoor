@@ -112,7 +112,7 @@ rc.append(['Total',f'=SUM(B5:B{t-1})',f'=SUM(C5:C{t-1})'])
 for c in rc[t]: c.font=Font(name='Arial',bold=True)
 for col,w in zip('ABCDE',[30,16,28,10,20]): rc.column_dimensions[col].width=w
 sheet(wb.create_sheet('Tous les objets'),rows,W)
-wb.save('/home/claude/work/Ravensmoor_objets_15_decors_v3.xlsx')
+wb.save('/home/claude/work/Ravensmoor_objets_15_decors_v4.xlsx')
 print(len(rows), sum(1 for r in rows if r[12]))
 import collections
 c=collections.Counter(r[0] for r in rows if r[12]); print(c)

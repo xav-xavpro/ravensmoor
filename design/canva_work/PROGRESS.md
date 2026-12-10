@@ -105,3 +105,4 @@ bf verger ids: LB0JyHMn3F2Bps8h LBPRqPR9BrSdgYw4 LByMRx8N7cbQTb0S LBWK703DRJGcyS
 fumoir ids: LBY3x0ZPzPKwdcDj LB3xB9sZXZcNZXR9 LBgMJtBVZ9MLc3bc LBk7yYwrW4LCD9CQ LBTPGcmhs0TtwsGS LBw4qC72J7MpMFF7 LBxL399g0XyyS3kH LB1r7wC2zmcgtrrd LBRpjYlMyNqjKnmr LBwNKV1lKdtx1MyR LBCY4rmjjkVKSk5p LB6zTK6GKHVzW7Y7 LBp2zf7ySzYh6KrQ LBs27Gq9Kf6gjbtz LByTcct3R964zDZ2 LB68wMnH7sRg1LbW
 - SCALE fumoir OK — 15/15 décors agrandis
 - FUMOIR VALIDÉ par Xavier (09/12 23:02) : état final dans fumoir_final.json [nom,L,T,W,H,rot,opacité]. Ne plus toucher au fumoir. Excel v3.
+- BOUDOIR VALIDÉ par Xavier (10/12 21:56) : boudoir_final.json. Ne plus toucher. Excel v4.
