@@ -11,7 +11,7 @@ s("S2",["fumoir|Un cigare|a single cigar","fumoir|Un briquet en argent|a silver 
 "fumoir|Un haut-de-forme|a black silk top hat","pavillon|Une corne à poudre|a powder horn","pavillon|Un appelant en bois|a wooden duck decoy","pavillon|Un collet à lapin|a wire rabbit snare"])
 s("S3",["office|Un éteignoir|a brass candle snuffer","office|Une brosse à miettes|a crumb brush and tray","office|Une boîte à biscuits|a decorated biscuit tin","office|Un bocal de cornichons|a glass jar of pickles",
 "office|Des poids de balance|a set of brass scale weights","office|Un fouet|a wire whisk","office|Un bouchon de liège|a wine cork","office|Une pelote de ficelle|a ball of kitchen string",
-"office|Une fourchette à griller|a long toasting fork","office|Une bouteille de soda|a glass soda bottle","office|Une cuillère en bois|a wooden spoon","office|Une pile d'assiettes|a small stack of dinner plates",
+"office|Une fourchette à griller|a long toasting fork","office|Un flacon vaporisateur|a glass soda bottle","office|Une cuillère en bois|a wooden spoon","office|Une pile d'assiettes|a small stack of dinner plates",
 "office|Une étiquette de clé|a brass key tag","domestiques|Un œuf à repriser|a wooden darning egg","domestiques|Un dé à coudre|a silver thimble","domestiques|Une paire de ciseaux|a pair of sewing scissors"])
 s("S4",["orangerie|Une orange|an orange","orangerie|Un ananas|a pineapple","orangerie|Un sachet de graines|a small paper seed packet without text","orangerie|Une griffe de jardin|a small hand fork",
 "orangerie|Un plantoir|a wooden dibber","orangerie|Un vase de verre|a glass flower vase","orangerie|Un coussin d'agenouillement|a garden kneeling pad","orangerie|Une petite fougère en pot|a small potted fern",
