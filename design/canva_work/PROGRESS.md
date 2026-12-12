@@ -108,3 +108,4 @@ fumoir ids: LBY3x0ZPzPKwdcDj LB3xB9sZXZcNZXR9 LBgMJtBVZ9MLc3bc LBk7yYwrW4LCD9CQ 
 - BOUDOIR VALIDÉ par Xavier (10/12 21:56) : boudoir_final.json. Ne plus toucher. Excel v4.
 - Office : 'Une bouteille de soda' renommée 'Un flacon vaporisateur' (EN: 'An atomizer bottle') à la demande de Xavier 12/12. Le texte alternatif Canva (LBLdXvTvDZyW3FWW) dit encore 'Une bouteille de soda' : mapper ce nom lors du relevé final.
 - OFFICE VALIDÉ par Xavier (12/12 23:07) : office_final.json. Ne plus toucher. Excel v6.
+- Office : bouchon de liège agrandi par Xavier (28x23), office_final.json mis à jour, Excel v7.
