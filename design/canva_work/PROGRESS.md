@@ -110,3 +110,4 @@ fumoir ids: LBY3x0ZPzPKwdcDj LB3xB9sZXZcNZXR9 LBgMJtBVZ9MLc3bc LBk7yYwrW4LCD9CQ 
 - OFFICE VALIDÉ par Xavier (12/12 23:07) : office_final.json. Ne plus toucher. Excel v6.
 - Office : bouchon de liège agrandi par Xavier (28x23), office_final.json mis à jour, Excel v7.
 - ORANGERIE VALIDÉE par Xavier (13/12 14:30) : orangerie_final.json. Ne plus toucher. Excel v8.
+- ÉCURIES VALIDÉES par Xavier (13/12 21:33) : ecuries_final.json. Ne plus toucher. Excel v9.
