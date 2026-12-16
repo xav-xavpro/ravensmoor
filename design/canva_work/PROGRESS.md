@@ -113,3 +113,4 @@ fumoir ids: LBY3x0ZPzPKwdcDj LB3xB9sZXZcNZXR9 LBgMJtBVZ9MLc3bc LBk7yYwrW4LCD9CQ 
 - ÉCURIES VALIDÉES par Xavier (13/12 21:33) : ecuries_final.json. Ne plus toucher. Excel v9.
 - GARAGE VALIDÉ par Xavier (13/12 22:23) : garage_final.json. Ne plus toucher. Excel v10.
 - VIEUX PONT VALIDÉ par Xavier (15/12 21:41) : pont_final.json. Ne plus toucher. Excel v11. NB: outil Canva désormais edit-design-v2 (cancel/commit identiques).
+- CHAPELLE ET CAVEAU VALIDÉS par Xavier (16/12 15:15) : chapelle_final.json. Ne plus toucher. Excel v12.
