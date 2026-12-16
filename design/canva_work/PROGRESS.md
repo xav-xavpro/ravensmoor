@@ -115,3 +115,4 @@ fumoir ids: LBY3x0ZPzPKwdcDj LB3xB9sZXZcNZXR9 LBgMJtBVZ9MLc3bc LBk7yYwrW4LCD9CQ 
 - VIEUX PONT VALIDÉ par Xavier (15/12 21:41) : pont_final.json. Ne plus toucher. Excel v11. NB: outil Canva désormais edit-design-v2 (cancel/commit identiques).
 - CHAPELLE ET CAVEAU VALIDÉS par Xavier (16/12 15:15) : chapelle_final.json. Ne plus toucher. Excel v12.
 - GLACIÈRE VALIDÉE par Xavier (16/12 15:32) : glaciere_final.json. Ne plus toucher. Excel v13.
+- PAVILLON DE CHASSE VALIDÉ par Xavier (16/12 17:13) : pavillon_final.json. Ne plus toucher. Excel v14.
