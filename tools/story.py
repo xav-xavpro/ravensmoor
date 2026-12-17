@@ -63,7 +63,7 @@ ORDER = [
  ("ecuries","eleanor",
   ["Écuries","",""],["Stables","",""],
   ["Vous avez trouvé mon épingle. Bien. Autant que vous l'appreniez de moi.","J'étais ici hier soir, de neuf heures à minuit passé, avec Jack, le garçon d'écurie. C'est lui que Collins a envoyé au village ce matin.","La lanterne que Thomas a vue sur le lac, c'était la mienne. Je passe par le ponton pour que personne ne me voie depuis le manoir.","Ma tante me ferait chasser si elle l'apprenait. Je vous demande de garder cela pour vous, inspecteur."],
-  ["You found my hatpin. Good. You may as well hear it from me.","I was here last night, from nine until past midnight, with Jack, the stable boy. He's the one Collins sent to the village this morning.","The lantern Thomas saw on the lake was mine. I go by the jetty so that no one can see me from the manor.","My aunt would have me thrown out if she found out. I ask you to keep this to yourself, Inspector."]),
+  ["You found my hairpin. Good. You may as well hear it from me.","I was here last night, from nine until past midnight, with Jack, the stable boy. He's the one Collins sent to the village this morning.","The lantern Thomas saw on the lake was mine. I go by the jetty so that no one can see me from the manor.","My aunt would have me thrown out if she found out. I ask you to keep this to yourself, Inspector."]),
  ("garage","victor",
   ["Garage","",""],["Motor house","",""],
   ["Oui, j'ai pris la voiture. Et alors ? Elle est à moi autant qu'à quiconque ici.","Je n'ai pas à vous dire où j'allais, inspecteur.","Ce que je peux vous dire, c'est que je ne suis allé nulle part. La route ne mène plus nulle part depuis la crue."],
