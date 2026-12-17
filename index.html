@@ -241,9 +241,11 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
 const W=816,H=1456, FREE=3, MIN_HIT=56;
 // Dans l'app mobile, window.RV_APP est injecté avant le chargement (allUnlocked : version TestFlight sans achat)
 const APP=window.RV_APP||null;
-// Musique : 6 morceaux en rotation sur les 14 lieux
+// Musique : 6 morceaux en rotation sur les 30 lieux
 const TRACK = i => (i % 6) + 1;
-const PINS = {manoir:[.59,.13], remise:[.27,.11], rosiers:[.72,.27], potager:[.47,.46], kiosque:[.74,.55], hangar:[.13,.85], ponton:[.31,.89]};
+const PINS = {manoir:[.59,.13], remise:[.27,.11], rosiers:[.72,.27], potager:[.47,.46], kiosque:[.74,.55], hangar:[.13,.85], ponton:[.31,.89],
+  garage:[.86,.095], labyrinthe:[.30,.23], ecuries:[.12,.36], verger:[.88,.40], orangerie:[.28,.52], pigeonnier:[.14,.62], glaciere:[.47,.66], chapelle:[.80,.69], pont:[.62,.80], pavillon:[.82,.88], abbaye:[.52,.96]};
+const NCLUES=()=>ROOMS.filter(r=>r.t).length, NDONE=()=>ROOMS.filter(r=>isDone(r.id)).length;
 
 const $=id=>document.getElementById(id);
 let LG='fr';
@@ -369,20 +371,20 @@ async function openBoard(){const l=$('boardList');openOv('board');
   }catch(e){l.innerHTML='<p>'+rankOffMsg()+'</p>'}}
 
 function renderMap(){
-  $('prog').innerHTML=S.done.length+' / 14 '+T('clues')+' · <span class="stars">'+totalStars()+' / 42 ★</span>';
+  $('prog').innerHTML=ROOMS.filter(r=>r.t&&isDone(r.id)).length+' / '+NCLUES()+' '+T('clues')+' · <span class="stars">'+totalStars()+' / '+ROOMS.length*3+' ★</span>';
   ['muteM','muteG'].forEach(i=>$(i).textContent=S.muted?'🔇':'🔊');
   const next=ROOMS.findIndex((r,i)=>status(i)==='open'||status(i)==='paywall');
   const pins=$('pins');pins.innerHTML='';
   const mk=(key,label,icon,st,isNext,fn)=>{const p=document.createElement('div');p.className='pin '+st+(isNext?' next':'');const [x,y]=PINS[key];p.style.left=x*100+'%';p.style.top=y*100+'%';
     p.innerHTML=`<div class="dot">${st==='locked'?'🔒':st==='done'?'✓':icon}</div><div class="lab">${label}</div>`;p.onclick=fn;pins.appendChild(p)};
   const inside=ROOMS.filter(r=>!r.ext), inDone=inside.every(r=>isDone(r.id)), inNext=next>=0&&!ROOMS[next].ext;
-  mk('manoir',T('manor')+' ('+inside.filter(r=>isDone(r.id)).length+'/8)','🏰',inDone?'done':'',inNext,()=>{renderInterior();openOv('room8')});
+  mk('manoir',T('manor')+' ('+inside.filter(r=>isDone(r.id)).length+'/'+inside.length+')','🏰',inDone?'done':'',inNext,()=>{renderInterior();openOv('room8')});
   ROOMS.forEach((r,i)=>{if(!r.ext)return;const st=status(i);mk(r.id,r.name,'📍',st==='open'||st==='paywall'?'':st,i===next,()=>enter(i))});
   // liste
   const lv=$('listview');lv.innerHTML='';
   [[T('inside'),false],[T('outside'),true]].forEach(([t,e])=>{const h=document.createElement('div');h.className='rgroup';h.textContent=t;lv.appendChild(h);
     ROOMS.forEach((r,i)=>{if(r.ext!==e)return;lv.appendChild(roomItem(r,i))})});
-  $('accuseBtn').disabled=S.done.length<14;
+  $('accuseBtn').disabled=NDONE()<ROOMS.length;
 }
 function roomItem(r,i){
   const st=status(i),el=document.createElement('div');el.className='ritem'+(st==='locked'?' locked':'');
@@ -505,14 +507,14 @@ function roomDone(){
   if(!replay)S.done.push(R.id);
   const st=curStars(R.id),prev=S.best[R.id]||0,mi=S.miss[R.id]||0;S.bestMiss=S.bestMiss||{};
   if(st>prev||(st===prev&&mi<(S.bestMiss[R.id]??1e9))){S.best[R.id]=st;S.bestMiss[R.id]=mi}save();showRank();
-  SFX.clue();$('clueT').textContent=R.t;$('clueX').textContent=R.clue;
+  SFX.clue();$('clueT').textContent=R.t;$('clueX').textContent=R.t?R.clue:T('noClue');$('clueT').style.display=R.t?'':'none';document.querySelector('#clue .kicker').textContent=T(R.t?'clueFound':'noClueK');
   const cs=$('clueStars');cs.innerHTML='';for(let k=0;k<3;k++){const sp=document.createElement('span');sp.textContent='★';if(k>=st)sp.className='off';cs.appendChild(sp);
     setTimeout(()=>{sp.classList.add('go');if(k<st)starSnd(k)},450+k*380)}
   $('clueRule').innerHTML=T('starsInfo',{m:S.miss[R.id]||0,h:S.hused[R.id]||0})+(replay&&st>prev?' · '+T('newBest'):'')+'<br><span style="opacity:.7">'+T('starsRule')+'</span>';
   openOv('clue');
 }
 function starSnd(k){if(!ac())return;const t=AC.currentTime;tone([784,987.8,1318.5][k],t,.35,'triangle',.16)}
-function clueNext(){closeOv('clue');if(replay){show('map');return}talk(R.id,()=>{show('map');if(S.done.length===14)setTimeout(()=>toast(T('allClues')),500)})}
+function clueNext(){closeOv('clue');if(replay){show('map');return}talk(R.id,()=>{show('map');if(NDONE()===ROOMS.length)setTimeout(()=>toast(T('allClues')),500)})}
 function backToMap(){show('map')}
 function toast(t,red,obj){
   let el;
@@ -546,12 +548,12 @@ function talkNext(){
 /* ---------- Carnet, déduction, verdict ---------- */
 function openNotebook(){
   const l=$('nbList');l.innerHTML='';
-  ROOMS.forEach(r=>{const d=isDone(r.id),n=document.createElement('div');n.className='note'+(d?'':' miss');n.innerHTML=`<b>${r.name} — ${d?r.t:'?'}</b><p>${d?r.clue:T('notFound')}</p>`;l.appendChild(n)});
+  ROOMS.forEach(r=>{if(!r.t)return;const d=isDone(r.id),n=document.createElement('div');n.className='note'+(d?'':' miss');n.innerHTML=`<b>${r.name} — ${d?r.t:'?'}</b><p>${d?r.clue:T('notFound')}</p>`;l.appendChild(n)});
   show('notebook');
 }
 let pick=null;
 function openDeduce(){
-  if(S.done.length<14){toast(T('missing',{n:14-S.done.length}));return}
+  if(NDONE()<ROOMS.length){toast(T('missing',{n:ROOMS.length-NDONE()}));return}
   const g=$('sgrid');g.innerHTML='';pick=null;$('accuseGo').disabled=true;
   SUSPECTS.forEach(s=>{const c=document.createElement('div');c.className='sus';c.innerHTML=`<img src="assets/chars/${s.id}.jpg" alt=""><div>${CHARS[s.id].name}</div>`;
     c.onclick=()=>{pick=s.id;document.querySelectorAll('.sus').forEach(x=>x.classList.toggle('sel',x===c));$('accuseGo').disabled=false;SFX.page()};g.appendChild(c)});
