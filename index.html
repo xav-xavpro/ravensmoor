@@ -102,6 +102,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
 /* Overlays */
 .ov{position:absolute;inset:0;z-index:40;display:none;background:rgba(5,4,2,.82);backdrop-filter:blur(2px);padding:calc(var(--st) + 1rem) 1.2rem calc(var(--sb) + 1rem);flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .ov.on{display:flex;animation:fade .35s ease}
+.ov{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}.ov>*{flex-shrink:0}
 .card{background:linear-gradient(#251d12,#17120b);border:1px solid var(--gold);border-radius:8px;padding:1.4rem 1.2rem;max-width:420px;width:100%;box-shadow:0 10px 40px #000}
 .card h3{color:var(--gold);font-size:1.6rem;font-style:italic;margin:.2rem 0 .7rem}
 .card p{font-size:1.12rem;line-height:1.5;margin-bottom:1.1rem}
@@ -425,10 +426,10 @@ function toggleZoom(cx,cy){
   const st=$('stage').getBoundingClientRect(),old=base*zoom;
   if(cx===undefined){cx=st.width/2;cy=st.height/2}
   const px=(cx-pan.x)/old,py=(cy-pan.y)/old;
-  zoom=zoom===1?2.2:zoom<3?3.6:1;const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI();
+  zoom=zoom===1?2:zoom<3?3:1;const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI();
 }
 function zoomUI(){$('zoomBtn').style.background=zoom>1?'rgba(201,168,76,.35)':'';$('zoomBtn').textContent=zoom>1?'🔍×'+(Math.round(zoom*10)/10):'🔍'}
-function setZoomAt(z,cx,cy){const old=base*zoom,px=(cx-pan.x)/old,py=(cy-pan.y)/old;zoom=Math.max(1,Math.min(4.5,z));const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI()}
+function setZoomAt(z,cx,cy){const old=base*zoom,px=(cx-pan.x)/old,py=(cy-pan.y)/old;zoom=Math.max(1,Math.min(3,z));const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI()}
 // Étoiles : 3 = ≤ 5 erreurs et aucun indice ; 2 = ≤ 15 erreurs et 1 indice max ; sinon 1
 function curStars(id){const m=(S.miss||{})[id]||0,h=(S.hused||{})[id]||0;return (m<=5&&h===0)?3:(m<=15&&h<=1)?2:1}
 const starHTML=n=>'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span>';
