@@ -68,6 +68,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
 #game .gt .rc{font-size:.85rem;color:var(--tan)}
 #stage{flex:1;position:relative;overflow:hidden;background:#000;touch-action:none}
 #scene{position:absolute;left:0;top:0;transform-origin:0 0}
+#scene.back{transition:transform .25s ease-out}
 #scene img{width:100%;height:100%;display:block;pointer-events:none}
 #fx,#pat{position:absolute;inset:0;pointer-events:none}
 #pat img{position:absolute;display:block}
@@ -195,7 +196,7 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
     <button class="icon-btn" onclick="G.backToMap()">←</button>
     <div class="gt"><div class="rn" id="rn"></div><div class="rc"><span id="rc"></span><span id="hdrStars" class="stars"></span></div></div>
     <button class="icon-btn" id="hintBtn" onclick="G.hint()">💡<span id="hintN">3</span></button>
-    <button class="icon-btn" id="zoomBtn" onclick="G.toggleZoom()">🔍</button>
+    <button class="icon-btn" id="zoomBtn" style="touch-action:none">🔍</button>
     <button class="icon-btn" id="muteG" onclick="G.toggleMute()">🔊</button>
   </div>
   <div id="stage"><div id="scene"><img id="sceneImg" alt=""><div id="pat"></div><div id="fx"></div></div><div id="toast"></div></div>
@@ -426,10 +427,12 @@ function toggleZoom(cx,cy){
   const st=$('stage').getBoundingClientRect(),old=base*zoom;
   if(cx===undefined){cx=st.width/2;cy=st.height/2}
   const px=(cx-pan.x)/old,py=(cy-pan.y)/old;
-  zoom=zoom===1?2:zoom<3?3:1;const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI();
+  zoom=zoom===1?2:1;const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI();
 }
+// Zoom temporaire : il revient à ×1 dès qu'on relâche
+function zoomBack(){if(zoom===1)return;const sc=$('scene');sc.classList.add('back');zoom=1;layout();zoomUI();setTimeout(()=>sc.classList.remove('back'),260)}
 function zoomUI(){$('zoomBtn').style.background=zoom>1?'rgba(201,168,76,.35)':'';$('zoomBtn').textContent=zoom>1?'🔍×'+(Math.round(zoom*10)/10):'🔍'}
-function setZoomAt(z,cx,cy){const old=base*zoom,px=(cx-pan.x)/old,py=(cy-pan.y)/old;zoom=Math.max(1,Math.min(3,z));const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI()}
+function setZoomAt(z,cx,cy){const old=base*zoom,px=(cx-pan.x)/old,py=(cy-pan.y)/old;zoom=Math.max(1,Math.min(2,z));const s=base*zoom;pan.x=cx-px*s;pan.y=cy-py*s;layout();zoomUI()}
 // Étoiles : 3 = ≤ 5 erreurs et aucun indice ; 2 = ≤ 15 erreurs et 1 indice max ; sinon 1
 function curStars(id){const m=(S.miss||{})[id]||0,h=(S.hused||{})[id]||0;return (m<=5&&h===0)?3:(m<=15&&h<=1)?2:1}
 const starHTML=n=>'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span>';
@@ -587,9 +590,10 @@ st.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,pt(e));try{st.setPoin
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom};drag=null}else if(ptrs.size===1)onDown(e)});
 st.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,pt(e));
   if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);setZoomAt(pinch.z*d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);e.preventDefault()}else if(!pinch)onMove(e)});
-const endPtr=e=>{const had=ptrs.has(e.pointerId);ptrs.delete(e.pointerId);if(pinch){if(ptrs.size===0)pinch=null;drag=null;return}if(had&&e.type==='pointerup')onUp(e);else drag=null};
+const endPtr=e=>{const had=ptrs.has(e.pointerId);ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2){pinch=null;zoomBack()}drag=null;return}if(had&&e.type==='pointerup')onUp(e);else drag=null};
 st.addEventListener('pointerup',endPtr);st.addEventListener('pointercancel',endPtr);
-st.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e);setZoomAt(zoom*(e.deltaY<0?1.15:1/1.15),p.x,p.y)},{passive:false});
+let wheelT=0;st.addEventListener('wheel',e=>{e.preventDefault();const p=pt(e);setZoomAt(zoom*(e.deltaY<0?1.15:1/1.15),p.x,p.y);clearTimeout(wheelT);wheelT=setTimeout(zoomBack,700)},{passive:false});
+{const zb=$('zoomBtn');zb.addEventListener('pointerdown',e=>{e.preventDefault();try{zb.setPointerCapture(e.pointerId)}catch(_){};if(zoom===1)toggleZoom()});for(const ev of['pointerup','pointercancel','lostpointercapture'])zb.addEventListener(ev,zoomBack);zb.addEventListener('contextmenu',e=>e.preventDefault())}
 window.addEventListener('resize',()=>{if(R&&$('game').classList.contains('on'))layout()});
 setLang(S.lang||'fr');renderTitle();
 })();
