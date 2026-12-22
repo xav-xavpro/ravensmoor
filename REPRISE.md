@@ -75,3 +75,14 @@ Pour que Claude puisse ensuite lancer les builds lui-même : relier le dépôt G
 - 6 lieux sans indice (salle, ecuries, garage, domestiques, verger, pigeonnier) : écran « Lieu exploré », absents du carnet. 24 indices, 90 étoiles ; accusation possible quand les 30 lieux sont faits.
 - 11 nouvelles épingles sur la carte (PINS dans index.html).
 - Icône / splash inchangés : portail + « RAVENSMOOR Mystery » (tools/make_icon.py).
+
+## État au 22/12/2026 (à lire en premier)
+- **Jeu** : 30 lieux, 750 objets, nouvelle enquête FR/EN (doc Claude « Ravensmoor – Dialogues de la nouvelle enquête »), coupable Harlow. Branches `main` (lien public GitHub Pages) et `app-testflight` (appli) synchronisées.
+- **Corrections faites (19-21/12)** : liste du manoir défilable ; zoom ×2 **temporaire** (revient à ×1 au relâché : bouton maintenu, pincement, molette) ; pincement qui suit les doigts, fiable dans les coins ; hall : « Une cape mouillée » + « Une trace de boue » (Canva DAHeNOMM9yc, positions dans design/hall_fix/hall_final.json) ; office sans « évier » ; vignettes des 16 nouveaux lieux refaites depuis les exports Canva ×3 (OneDrive …\Ravensmoor Estate\Nouvelles images fois 3) et détourées avec rembg (`tools/thumbs4.py`, modèle isnet-general-use).
+- **Page de jeu privée Claude** : artifact « Ravensmoor – Jeu (30 lieux) » (slug 1ecf99c8-4d21-4921-85b9-9346cda71680), copie avec vignettes/patches embarqués en base64 (img0-7.js).
+- **Classement** : Supabase uxnczqgbxnarjhlqrxuu ; mis en pause le 17/12 malgré les lectures → fonction `keepalive()` (table `heartbeat`) appelée **chaque jour** par .github/workflows/keepalive.yml (écriture + lecture).
+- **Build iOS** (PowerShell) : `cd $HOME\Documents\ravensmoor\app` ; `git pull` ; `eas.cmd build -p ios --profile production --auto-submit` ; répondre **n** à « log in to your Apple account? » (bug de connexion Apple sous Windows ; identifiants déjà chez Expo). Si la fenêtre semble figée : Entrée. Le projet Expo n'est pas relié à GitHub (build impossible depuis Claude).
+- **Canva** : les téléchargements export-download.canva.com sont bloqués côté Claude → Xavier télécharge les PNG lui-même dans le dossier OneDrive connecté.
+- **Décisions** : Android/Google Play reporté (test fermé 12 testeurs × 14 jours jugé trop lourd) ; lancement App Store d'abord.
+- **À décider avant l'App Store** : appli payante 3,99 € (aucun code) **ou** gratuite + achat intégré après 3 lieux (à développer) ; statut « commerçant » DSA = adresse publique → attendre la domiciliation Kandbaz ; contrat « Applications payantes » + banque + fiscalité dans App Store Connect ; refaire les captures (1320×2868) ; mettre à jour la fiche (30 lieux, 750 objets, 24 indices).
+- **Points ouverts** : incohérence de date « lundi 14 » (bureau) vs « samedi 14 octobre » (intro) signalée à Xavier, non tranchée.
