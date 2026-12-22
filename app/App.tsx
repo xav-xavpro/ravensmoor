@@ -5,14 +5,24 @@ import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-cont
 import { WebView } from 'react-native-webview';
 import { Paths } from 'expo-file-system';
 import Constants from 'expo-constants';
+import {
+  initConnection,
+  fetchProducts,
+  getAvailablePurchases,
+  requestPurchase,
+  finishTransaction,
+  restorePurchases,
+  purchaseUpdatedListener,
+  purchaseErrorListener,
+  ErrorCode,
+} from 'expo-iap';
 
 const BG = '#120f0a';
 
-/**
- * Version TestFlight sans achat : tous les lieux sont débloqués.
- * Passera à false quand l'achat intégré (expo-iap) sera branché.
- */
-const ALL_UNLOCKED = true;
+/** Achat intégré non consommable « Enquête complète » (à créer dans App Store Connect avec cet identifiant). */
+const SKU = 'fr.xavpro.ravensmoor.full';
+/** false : 3 lieux gratuits, puis achat intégré. */
+const ALL_UNLOCKED = false;
 
 // Le jeu web est copié dans l'app au moment du build (voir plugins/withWebGame.js)
 function gameLocation() {
@@ -34,6 +44,54 @@ function Game() {
   const web = useRef<ComponentRef<typeof WebView>>(null);
   const insets = useSafeAreaInsets();
   const loc = gameLocation();
+  const send = (js: string) => web.current?.injectJavaScript(`try{${js}}catch(e){};true;`);
+  const unlockGame = () => send('window.RV_IAP&&RV_IAP.unlocked()');
+
+  // Achat intégré : connexion au store, prix, achats déjà faits, écoute des achats
+  useEffect(() => {
+    let alive = true;
+    const subOk = purchaseUpdatedListener(async (purchase) => {
+      if (purchase.productId !== SKU) return;
+      try { await finishTransaction({ purchase, isConsumable: false }); } catch {}
+      unlockGame();
+    });
+    const subErr = purchaseErrorListener((err) => {
+      if (err.code === ErrorCode.UserCancelled) { send('window.RV_IAP&&RV_IAP.cancelled()'); return; }
+      send(`window.RV_IAP&&RV_IAP.error(${JSON.stringify(String(err.message || err.code || ''))})`);
+    });
+    (async () => {
+      try {
+        await initConnection();
+        const products = await fetchProducts({ skus: [SKU], type: 'in-app' });
+        const p = (products as any[] | null)?.find((x) => x.id === SKU || x.productId === SKU);
+        if (alive && p?.displayPrice) send(`window.RV_IAP&&RV_IAP.price(${JSON.stringify(p.displayPrice)})`);
+        const owned = await getAvailablePurchases();
+        if (alive && owned?.some((x) => x.productId === SKU)) unlockGame();
+      } catch {}
+    })();
+    return () => { alive = false; subOk.remove(); subErr.remove(); };
+  }, []);
+
+  const onMessage = async (e: { nativeEvent: { data: string } }) => {
+    let msg: { type?: string } = {};
+    try { msg = JSON.parse(e.nativeEvent.data); } catch { return; }
+    if (msg.type === 'buy') {
+      try {
+        await requestPurchase({ request: { apple: { sku: SKU }, google: { skus: [SKU] } }, type: 'in-app' });
+      } catch (err: any) {
+        send(`window.RV_IAP&&RV_IAP.error(${JSON.stringify(String(err?.message || ''))})`);
+      }
+    } else if (msg.type === 'restore') {
+      try {
+        await restorePurchases();
+        const owned = await getAvailablePurchases();
+        if (owned?.some((x) => x.productId === SKU)) unlockGame();
+        else send('window.RV_IAP&&RV_IAP.notFound()');
+      } catch (err: any) {
+        send(`window.RV_IAP&&RV_IAP.error(${JSON.stringify(String(err?.message || ''))})`);
+      }
+    }
+  };
 
   // Android : le bouton retour ne ferme pas l'app en pleine partie
   useEffect(() => {
@@ -64,6 +122,7 @@ function Game() {
         allowingReadAccessToURL={loc.readAccess}
         originWhitelist={['*']}
         injectedJavaScriptBeforeContentLoaded={injected}
+        onMessage={onMessage}
         allowFileAccess
         allowFileAccessFromFileURLs
         allowUniversalAccessFromFileURLs

@@ -227,8 +227,9 @@ h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif}
   <h3 data-t="pwTitle"></h3>
   <p data-t="pwText"></p>
   <div class="price" data-t="price"></div>
-  <div class="row"><button class="btn" onclick="G.unlock()" data-t="unlockTest"></button><button class="btn ghost" onclick="G.closeOv('paywall')" data-t="later"></button></div>
-  <p class="small" data-t="pwSmall"></p>
+  <div class="row" id="pwWeb"><button class="btn" onclick="G.unlock()" data-t="unlockTest"></button><button class="btn ghost" onclick="G.closeOv('paywall')" data-t="later"></button></div>
+  <div class="row" id="pwApp" style="display:none;flex-direction:column;gap:.5rem"><button class="btn" id="buyBtn" onclick="G.buy()"></button><button class="btn ghost" onclick="G.restore()" data-t="restore"></button><button class="btn ghost" onclick="G.closeOv('paywall')" data-t="later"></button></div>
+  <p class="small" id="pwSmall" data-t="pwSmall"></p>
 </div></div>
 
 <div class="ov" id="room8"><div class="card" style="text-align:left"><h3 style="text-align:center" data-t="manor"></h3><div id="interiorList"></div><div class="row" style="margin-top:.6rem"><button class="btn ghost" onclick="G.closeOv('room8')" data-t="close"></button></div></div></div>
@@ -402,7 +403,7 @@ let R=null, zoom=1, base=1, pan={x:0,y:0}, missT=[], locked=false;
 function enter(i){
   const st=status(i);
   if(st==='locked'){toast(T('finishFirst')+ROOMS[i-1].name,true);return}
-  if(st==='paywall'){openOv('paywall');return}
+  if(st==='paywall'){pwRefresh();openOv('paywall');return}
   R=ROOMS[i];R.i=i;
   S.miss=S.miss||{};S.hused=S.hused||{};S.best=S.best||{};
   // lieu déjà terminé : on le rejoue pour améliorer sa note
@@ -580,10 +581,24 @@ function victory(){
   setTimeout(()=>o.classList.remove('on'),4300);
 }
 function unlock(){S.paid=true;save();SFX.unlock();closeOv('paywall');renderMap();toast(T('unlocked'))}
+// Achat intégré (appli) : le jeu envoie « buy » / « restore » à l'appli, qui répond via window.RV_IAP
+const IAP_APP=!!(APP&&!APP.allUnlocked&&window.ReactNativeWebView);let storePrice='',buying=false;
+function iapPost(type){try{window.ReactNativeWebView.postMessage(JSON.stringify({type}))}catch(_){}}
+function pwRefresh(){if(!IAP_APP)return;$('pwWeb').style.display='none';$('pwApp').style.display='flex';
+  $('buyBtn').disabled=buying;$('buyBtn').textContent=buying?T('buying'):T('buy',{p:storePrice||T('price')});$('pwSmall').textContent=T('pwSmallApp')}
+function buy(){if(!IAP_APP||buying)return;buying=true;pwRefresh();iapPost('buy')}
+function restore(){if(!IAP_APP)return;toast(T('restoring'));iapPost('restore')}
+window.RV_IAP={
+  unlocked(){buying=false;if(!S.paid){unlock()}else{closeOv('paywall');renderMap()}},
+  price(p){storePrice=p;pwRefresh()},
+  cancelled(){buying=false;pwRefresh()},
+  error(m){buying=false;pwRefresh();toast(T('buyErr'))},
+  notFound(){toast(T('restoreNone'))}
+};
 function home(){renderTitle();show('title')}
 
 /* ---------- Init ---------- */
-window.G={openBoard,show,afterIntro,tab,toggleMute,toggleZoom,hint,backToMap,clueNext,talkNext,openNotebook,openDeduce,accuse,unlock,closeOv,home};
+window.G={openBoard,show,afterIntro,tab,toggleMute,toggleZoom,hint,backToMap,clueNext,talkNext,openNotebook,openDeduce,accuse,unlock,buy,restore,closeOv,home};
 const st=$('stage');
 // pointeurs : 1 doigt = toucher / glisser, 2 doigts = pincement
 const ptrs=new Map();let pinch=null;const gm=$('game');
