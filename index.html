@@ -592,7 +592,7 @@ window.RV_IAP={
   unlocked(){buying=false;if(!S.paid){unlock()}else{closeOv('paywall');renderMap()}},
   price(p){storePrice=p;pwRefresh()},
   cancelled(){buying=false;pwRefresh()},
-  error(m){buying=false;pwRefresh();toast(T('buyErr'))},
+  error(m){buying=false;pwRefresh();toast(T(storePrice?'buyErr':'buyNoProduct')+(m?' ('+String(m).slice(0,80)+')':''))},
   notFound(){toast(T('restoreNone'))}
 };
 function home(){renderTitle();show('title')}
